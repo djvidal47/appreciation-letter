@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Letter of Appreciation</title>
+<style>
+  body {
+    background: radial-gradient(circle at top, #faf8ff, #d6dfff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* 💖 Container for hearts and sparkles behind everything */
+  .background-effects {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    z-index: 0; /* behind everything */
+    pointer-events: none;
+  }
+
+  .envelope {
+    position: relative;
+    width: 90vw;
+    max-width: 700px;
+    height: 70vh;
+    max-height: 650px;
+    background: linear-gradient(145deg, #fffaf0, #f5e8c7);
+    border: 3px solid #d4af37;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25), 0 0 15px rgba(212,175,55,0.2);
+    overflow: hidden;
+    transition: all 0.6s ease;
+    perspective: 1000px;
+    z-index: 2;
+  }
+
+  .stamp, .back-stamp {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    background: radial-gradient(circle, #ff6b81 40%, #d9435c 100%);
+    border: 5px dotted white;
+    border-radius: 14px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.3);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, transform 1s ease;
+    z-index: 5;
+  }
+
+  .stamp {
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .back-stamp {
+    position: relative;
+    margin: 25px auto 0 auto;
+    width: 55px;
+    height: 55px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .stamp::before, .back-stamp::before {
+    content: "❤";
+    color: white;
+    font-size: 28px;
+    animation: pulse 1.2s infinite alternate;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.3); opacity: 0.8; }
+  }
+
+  .press-glow { animation: flash 0.5s ease-out; }
+  @keyframes flash {
+    0% { box-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 50px rgba(255, 107, 129, 0.5); }
+    100% { box-shadow: none; }
+  }
+
+  .open .stamp { opacity: 0; transform: scale(0.7) rotate(-20deg); }
+  .open .back-stamp { opacity: 1; pointer-events: auto; }
+
+  .flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 60%;
+    background: linear-gradient(145deg, #fdf7e3, #f0e0b9);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 1.4s ease-in-out;
+    z-index: 3;
+    border-bottom: 2px solid rgba(212,175,55,0.4);
+  }
+
+  .letter {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 90%;
+    background: linear-gradient(to bottom right, #fffef9, #fffaf1);
+    border: 2px solid #d4af37;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    padding: 5vw;
+    box-sizing: border-box;
+    transform: translateY(130%);
+    transition: transform 1.4s ease-in-out 0.3s, opacity 1s ease-in-out;
+    z-index: 1;
+    overflow-y: auto;
+    opacity: 0;
+  }
+
+  .open .flap { transform: rotateX(180deg); }
+  .open .letter { transform: translateY(-5%); opacity: 1; }
+
+  .letter h2 {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 1em;
+    color: #b4972e;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 6px rgba(212,175,55,0.4);
+    animation: shimmer 3s infinite linear;
+    background: linear-gradient(90deg, #b4972e, #e6d188, #b4972e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200%;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
+  }
+
+  .letter p {
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    color: #555;
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .signature {
+    text-align: center;
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    color: #b4972e;
+    text-shadow: 0 0 8px rgba(212,175,55,0.4);
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .gratitude {
+    text-align: center;
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    color: #555;
+    line-height: 1.7;
+  }
+
+  @keyframes glow {
+    0% { text-shadow: 0 0 5px rgba(212,175,55,0.4); }
+    100% { text-shadow: 0 0 15px rgba(212,175,55,0.8); }
+  }
+
+  /* 💖 Falling Hearts (behind) */
+  .heart {
+    position: absolute;
+    top: -30px;
+    width: 20px; height: 20px;
+    background: var(--color, #ff6b81);
+    transform: rotate(45deg);
+    opacity: 0.8;
+    pointer-events: none;
+    animation: fall-sway linear infinite;
+    z-index: 0;
+  }
+  .heart::before, .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    background: var(--color, #ff6b81);
+    border-radius: 50%;
+  }
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: 10px; top: 0; }
+
+  @keyframes fall-sway {
+    0% { transform: translateY(-50px) translateX(0) rotate(var(--rotation, 45deg)); opacity: 0.9; }
+    50% { transform: translateY(50vh) translateX(20px) rotate(calc(var(--rotation, 45deg) + 180deg)); }
+    100% { transform: translateY(100vh) translateX(-20px) rotate(calc(var(--rotation, 45deg) + 360deg)); opacity: 0; }
+  }
+
+  /* ✨ Sparkles (behind) */
+  .sparkle {
+    position: absolute;
+    top: -10px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, #fff, #ffd700 40%, transparent 70%);
+    animation: sparkleFall linear infinite, sparkleColor 5s infinite ease-in-out;
+    filter: blur(0.5px);
+    z-index: 0;
+  }
+
+  @keyframes sparkleFall {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    50% { transform: translateY(50vh) scale(1.3); opacity: 0.8; }
+    100% { transform: translateY(100vh) scale(0.7); opacity: 0; }
+  }
+
+  @keyframes sparkleColor {
+    0% { background: radial-gradient(circle, #fff6f6, #ffd700 40%, transparent 70%); }
+    25% { background: radial-gradient(circle, #ffe6f7, #ffb6c1 45%, transparent 70%); }
+    50% { background: radial-gradient(circle, #f5e1ff, #c77dff 45%, transparent 70%); }
+    75% { background: radial-gradient(circle, #fff9e6, #f5cf4a 45%, transparent 70%); }
+    100% { background: radial-gradient(circle, #fff6f6, #ffd700 40%, transparent 70%); }
+  }
+</style>
+</head>
+<body>
+
+<div class="background-effects" id="backgroundEffects"></div>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="stamp" id="stamp"></div>
+  <div class="letter" id="letter">
+    <h2>Letter of Appreciation</h2>
+    <p>
+      Dear EGC Family,<br><br>
+      As we move forward together in our shared goals and daily work, I would like to take a moment to express my sincere gratitude to each and every one of you.<br><br>
+      Your dedication, teamwork, and commitment to excellence continue to be the driving force behind the success of the EON Group of Companies. Whether in the office, on-site, or in the field, your efforts have shown what true collaboration and professionalism can achieve.<br><br>
+      From the MIS Department, we truly appreciate your continuous support, understanding, and cooperation in our technical initiatives and digital transitions. Your openness to adapt and your willingness to learn new processes inspire us to keep improving and innovating.<br><br>
+      Once again, thank you for your hard work, patience, and unwavering commitment. You make EON what it is today—and what it will proudly become tomorrow.<br><br>
+    </p>
+    <div class="gratitude">With appreciation,<br></div>
+    <div class="signature">Daryl James Vidal<br>MIS Technical Officer<br>EON Group of Companies</div>
+    <div class="back-stamp" id="backStamp"></div>
+  </div>
+</div>
+
+<audio id="stampSound" preload="auto">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_b3c934b3a9.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="bgMusic" preload="auto" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/06/29/audio_0ef8b1a0f3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const stamp = document.getElementById('stamp');
+const backStamp = document.getElementById('backStamp');
+const envelope = document.getElementById('envelope');
+const letter = document.getElementById('letter');
+const sound = document.getElementById('stampSound');
+const music = document.getElementById('bgMusic');
+const effectsContainer = document.getElementById('backgroundEffects');
+
+stamp.addEventListener('click', () => {
+  stamp.classList.add('press-glow');
+  sound.currentTime = 0; sound.play();
+  setTimeout(() => {
+    envelope.classList.add('open');
+    stamp.classList.remove('press-glow');
+    letter.scrollTop = 0;
+    music.volume = 0.4; music.play();
+  }, 300);
+});
+
+backStamp.addEventListener('click', () => {
+  sound.currentTime = 0; sound.play();
+  letter.scrollTo({ top: 0 });
+  music.pause();
+  setTimeout(() => envelope.classList.remove('open'), 300);
+});
+
+// Hearts
+const colors = ['#ff6b81','#ff9ec4','#ffb347','#c77dff','#ff4d6d','#ffd700','#ffaaff'];
+for (let i = 0; i < 60; i++) {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * 100 + '%';
+  heart.style.animationDelay = Math.random() * 8 + 's';
+  heart.style.setProperty('--rotation', Math.random() * 360 + 'deg');
+  heart.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+  heart.style.animationDuration = (10 + Math.random() * 8) + 's';
+  effectsContainer.appendChild(heart);
+}
+
+// Sparkles
+for (let i = 0; i < 50; i++) {
+  const sparkle = document.createElement('div');
+  sparkle.className = 'sparkle';
+  sparkle.style.left = Math.random() * 100 + '%';
+  sparkle.style.animationDelay = Math.random() * 8 + 's';
+  sparkle.style.animationDuration = (10 + Math.random() * 8) + 's';
+  sparkle.style.opacity = Math.random();
+  effectsContainer.appendChild(sparkle);
+}
+</script>
+</body>
+</html>
